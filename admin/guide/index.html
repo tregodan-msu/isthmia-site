@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reading notes — Isthmia Archives</title>
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../admin.css">
+<style>
+  #t { width: 100%; min-height: 70vh; box-sizing: border-box; font: 16px/1.55 ui-monospace, Menlo, monospace; padding: 12px; border: 1px solid var(--line2); border-radius: 10px; background: #fff; }
+  #msg:not(:empty) { padding: 8px 20px; margin: 0; } #msg.bad { color: #a5281b; font-weight: 600; }
+  .btn:disabled { opacity: .5; cursor: default; }
+</style>
+<script src="../config.js"></script>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small>Reading notes</small></span></a>
+  <div class="adm-actions">
+    <button class="btn" id="edit" disabled>Edit</button>
+    <button class="btn primary" id="save" disabled>Save</button>
+    <a class="btn" href="../text/">Page text</a>
+    <a class="btn" href="../">← Overview</a>
+  </div>
+</header>
+<p id="msg" role="status"></p>
+<main class="adm-main">
+  <p class="adm-intro">Our own notes on how the team wrote the cards and notebooks. Only people with the key see them. The public version is a separate page: <a href="../../reading-guide/">Reading the cards and notebooks</a>, edited on the overview under Info pages.</p>
+  <article class="prose" id="view"></article>
+  <textarea id="t" aria-label="Reading notes" hidden></textarea>
+</main>
+<script type="module" src="guide.js"></script>
+</body>
+</html>
