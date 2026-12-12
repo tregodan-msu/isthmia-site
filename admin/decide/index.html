@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>To decide — Isthmia Archives</title>
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../admin.css">
+<link rel="stylesheet" href="decide.css">
+<script src="../config.js"></script>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small>To decide</small></span></a>
+  <div class="adm-actions">
+    <label class="dc-name">Your name <input id="name" placeholder="e.g. JMF" autocomplete="name"></label>
+    <button class="btn primary" id="save" disabled>Save</button>
+    <button class="btn" id="publish" title="Put what is saved on the public site (about 2 minutes)">Publish</button>
+    <a class="btn" href="../text/?show=cards">Card text</a>
+    <a class="btn" href="../text/">Page text</a>
+    <a class="btn" href="../">← Overview</a>
+  </div>
+</header>
+<p id="msg" role="status"></p>
+<nav class="dc-tabs" id="tabs" aria-label="What to show">
+  <button data-tab="q">Questions <span></span></button>
+  <button data-tab="object">Storeroom <span></span></button>
+  <button data-tab="unknowable">Can’t be known <span></span></button>
+  <button data-tab="cards">Check cards <span></span></button>
+  <button data-tab="done">Done <span></span></button>
+  <select id="only" aria-label="Show only"></select>
+</nav>
+<main class="adm-main dc" id="main"><p class="muted">Loading…</p></main>
+<div class="dc-zoom" id="zoom" hidden><img alt="" draggable="false"><button class="btn" data-zclose>Close (Esc)</button><span class="tx-tip">Scroll or pinch to zoom, drag to move</span></div>
+<script type="module" src="decide.js"></script>
+</body>
+</html>

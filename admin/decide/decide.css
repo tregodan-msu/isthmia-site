@@ -1,0 +1,92 @@
+/* To decide (admin/decide/). Shares .tx-img, .tx-tip with the page Page text (admin/text/text.css is not loaded here, so they are repeated). */
+#msg { margin: 0; padding: 0 20px; color: var(--muted); } #msg:not(:empty) { padding: 8px 20px; } #msg.bad { color: #a5281b; font-weight: 600; }
+.dc-name { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink2); }
+.dc-name input { width: 110px; font: inherit; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 7px; background: #fff; }
+.dc-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg, #faf8f5); z-index: 5; }
+.dc-tabs button { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; cursor: pointer; touch-action: manipulation; }
+.dc-tabs button span { display: inline-block; min-width: 1.4em; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--line); font-size: 12px; text-align: center; }
+.dc-tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; } .dc-tabs button.on span { background: rgba(255,255,255,.25); }
+.dc-tabs select { margin-left: auto; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 7px; background: #fff; }
+.dc { max-width: 1100px; } .dc-none { color: var(--muted); padding: 30px 0; } .dc-group { font-size: 17px; margin: 22px 0 8px; }
+
+/* a question */
+.dq { display: grid; grid-template-columns: 170px 1fr; gap: 14px; background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+.dq.dirty { border-color: #b98a00; box-shadow: 0 0 0 2px #fff3c4; }
+.dq-img { border: 0; padding: 0; background: #2b2825; border-radius: 8px; overflow: hidden; cursor: zoom-in; align-self: start; aspect-ratio: 4 / 3; }
+.dq-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dq-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dq-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .dq-head b { font-size: 16px; } .dq-head a { font-size: 13px; }
+.dq-st { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--line); }
+.st-open .dq-st, .st-answered .dq-st { background: #fdf0d2; color: #6b4600; } .st-done .dq-st { background: #e3f1e6; color: #22603a; }
+.st-object .dq-st { background: #e4ecf7; color: #234a7a; } .st-unknowable .dq-st { background: #efe6f5; color: #5a2e78; }
+.dq-warn { margin: 0; background: #fdf3d8; border: 1px solid #e8d18f; border-radius: 9px; padding: 5px 10px; font-size: 14px; }
+.dq-clash { background: #fbe9e5; border: 1px solid #e6b3a8; border-radius: 9px; padding: 7px 10px; font-size: 14px; }
+.dq-q { margin: 0; font-size: 15px; line-height: 1.45; }
+.dq-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 13px; color: var(--ink2); } .dq-facts dt { color: var(--muted); } .dq-facts dd { margin: 0; overflow-wrap: anywhere; }
+.dq textarea, .dq input, .dq select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 7px; background: #fff; box-sizing: border-box; }
+.dq textarea { width: 100%; resize: vertical; }
+.dq-opts, .dq-out { display: flex; flex-wrap: wrap; gap: 6px; } .dq-opts .btn.on, .dq-out .btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dq-opts .btn { font-weight: 600; } .dq .btn { touch-action: manipulation; }
+.dq-set { display: grid; gap: 6px; } .dq-row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr auto auto; gap: 6px; align-items: center; }
+.dq-row small { color: var(--muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dq-set > .btn { justify-self: start; }
+.dq-doubt { display: grid; gap: 4px; font-size: 13px; color: #5a2e78; font-weight: 600; } .dq-doubt textarea { font-weight: 400; color: var(--ink); }
+.btn.small { font-size: 13px; padding: 4px 9px; }
+
+/* checking cards */
+.ck-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 4px 0 12px; }
+.dc-seg { display: inline-flex; margin-left: auto; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+.dc-seg button { font: inherit; font-size: 14px; border: 0; background: #fff; padding: 6px 12px; cursor: pointer; } .dc-seg button.on { background: var(--accent); color: #fff; }
+.ck { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; height: calc(100vh - 190px); min-height: 480px; }
+.tx-img { position: relative; overflow: hidden; border: 1px solid var(--line2); border-radius: 10px; background: #2b2825; cursor: grab; touch-action: none; }
+.tx-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.tx-tip { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,.5); border-radius: 6px; padding: 3px 8px; pointer-events: none; }
+.ck-edit { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; padding-right: 2px; }
+.ck-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .ck-head b { font-size: 17px; } .ck-head a { margin-left: auto; font-size: 13px; }
+.ck-un { background: #fdf6e3; border: 1px solid #e2cf9c; border-radius: 9px; padding: 7px 10px; font-size: 14px; } .ck-q { background: #e4ecf7; border-color: #b9cbe6; }
+.ck-l { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.ck-l textarea { min-height: 150px; resize: vertical; font: 14px/1.5 ui-monospace, Menlo, monospace; color: var(--ink); padding: 9px; border: 1px solid var(--line2); border-radius: 9px; background: #fff; }
+.ck-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; } .ck-fields details { grid-column: 1 / -1; font-size: 13px; } .ck-fields details[open] { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; } .ck-fields summary { grid-column: 1 / -1; cursor: pointer; color: var(--muted); }
+.ck-fields label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; }
+.ck-fields label.long { grid-column: 1 / -1; } .ck-fields textarea { font: inherit; font-size: 14px; color: var(--ink); padding: 5px 7px; border: 1px solid var(--line2); border-radius: 7px; background: #fff; resize: vertical; }
+.ck-fields textarea.changed { border-color: #b98a00; background: #fffbea; }
+.ck-fields input { font: inherit; font-size: 14px; color: var(--ink); padding: 5px 7px; border: 1px solid var(--line2); border-radius: 7px; background: #fff; min-width: 0; }
+.ck-fields input.changed, .ck-l textarea.changed { border-color: #b98a00; background: #fffbea; }
+.ck-ask { display: flex; flex-wrap: wrap; gap: 6px; } .ck-ask[hidden] { display: none; } .ck-ask input { flex: 1; min-width: 200px; font: inherit; padding: 6px 8px; border: 1px solid var(--line2); border-radius: 7px; }
+.ck-btns { display: flex; flex-wrap: wrap; gap: 6px; position: sticky; bottom: 0; background: var(--bg, #faf8f5); padding: 6px 0; }
+.ck-btns kbd { font-size: 11px; opacity: .75; margin-left: 4px; }
+.ck-gbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; } .dc-step { margin-left: auto; display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.ck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ck-tile { position: relative; display: grid; gap: 4px; background: var(--panel, #fff); border: 2px solid var(--line); border-radius: 10px; padding: 6px; cursor: pointer; font-size: 13px; }
+.ck-tile.on { border-color: var(--accent); background: var(--accent-soft, #eef3fb); } .ck-tile input { position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; }
+.ck-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #2b2825; border-radius: 6px; } .ck-tile .btn { justify-self: start; }
+
+/* the big view of a scan */
+.dc-zoom { position: fixed; inset: 0; z-index: 50; background: #1d1b19; touch-action: none; cursor: grab; } .dc-zoom[hidden] { display: none; }
+.dc-zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.dc-zoom .btn { position: absolute; top: 12px; right: 12px; z-index: 1; }
+
+@media (max-width: 800px) {
+  .dq { grid-template-columns: 1fr; } .dq-img { aspect-ratio: auto; height: 150px; }
+  header.top .adm-actions a.btn { display: none; } /* the brand leads back to the overview; Card text and Page text are links on each question */
+  .dc-tabs { padding: 8px 12px; } .dc-tabs button { padding: 6px 10px; } .dc { padding-left: 12px; padding-right: 12px; }
+  .dq-row { grid-template-columns: 1fr 1fr auto; } .dq-row small { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .dq textarea, .dq input, .dq select, .ck-fields input, .ck-fields textarea, .ck-l textarea, .dc-name input, .ck-ask input { font-size: 16px; }
+  .ck { grid-template-columns: 1fr; height: auto; } .ck .tx-img { height: 46vh; position: sticky; top: 52px; z-index: 2; }
+  .ck-fields, .ck-fields details[open] { grid-template-columns: 1fr; } .dc-tabs select { margin-left: 0; width: 100%; }
+  .dc-name input { width: 90px; } .ck-btns kbd { display: none; }
+}
+/* printing the storeroom list: the question, what is known, and room to write */
+@media print {
+  header.top, .dc-tabs, #msg, .dq-out, .dq-set, .dq-opts, .adm-intro .btn, .dc-zoom { display: none !important; }
+  .dq { break-inside: avoid; border-color: #999; } .dq textarea { border: 0; border-bottom: 1px solid #999; border-radius: 0; min-height: 3em; }
+  body { background: #fff; }
+}
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* rescanned cards (check_uploads.py): the fields the new reading would change, and the text before */
+.dq-tag { display: inline-block; font-size: .75em; font-weight: 600; padding: 1px 7px; border-radius: 9px; background: #fde68a; color: #713f12; vertical-align: 1px; }
+.dq-diff { border-collapse: collapse; font-size: .85em; margin: .3em 0 .6em; width: 100%; }
+.dq-diff th, .dq-diff td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+.dq-diff td:last-child { background: #f0fdf4; }
+.dq-before pre { white-space: pre-wrap; font: inherit; font-size: .85em; margin: .3em 0; padding: 6px 8px; background: #f7f7f5; border-radius: 6px; }
+@media (max-width: 600px) { .dq-diff { font-size: .8em; } }

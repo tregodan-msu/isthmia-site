@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Worklog — Isthmia Archives</title>
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../admin.css">
+<style>
+  #msg:not(:empty) { padding: 8px 20px; margin: 0; } #msg.bad { color: #a5281b; font-weight: 600; }
+  .wl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .wl-tools input[type=search] { flex: 1 1 220px; height: 34px; border: 1px solid var(--line2); border-radius: 17px; padding: 0 14px; font: inherit; background: #fff; }
+  .wl-tools select { height: 34px; border: 1px solid var(--line2); border-radius: 8px; background: #fff; font: inherit; padding: 0 6px; max-width: 46vw; }
+  .wl-counts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .wl-counts button { border: 1px solid var(--line2); background: var(--panel); border-radius: 14px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .wl-counts button.on { background: var(--accent-soft); border-color: var(--accent); }
+  .wl-counts b { font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .wl-entry { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin: 0 0 10px; }
+  .wl-entry > summary { cursor: pointer; padding: 10px 14px; list-style: none; }
+  .wl-entry > summary::-webkit-details-marker { display: none; }
+  .wl-entry > summary h2 { font-size: 17px; margin: 0 0 3px; }
+  .wl-meta { color: var(--muted); font-size: 13px; }
+  .wl-badge { display: inline-block; font-size: 12px; border-radius: 10px; padding: 1px 8px; margin-left: 6px; background: var(--accent-soft); color: var(--accent-ink); }
+  .wl-badge.rebuilt { background: #ece8e1; color: var(--ink2); }
+  .wl-labels { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .wl-labels span { font-size: 12px; border: 1px solid var(--line2); border-radius: 10px; padding: 1px 7px; color: var(--ink2); }
+  .wl-body { padding: 0 14px 12px; border-top: 1px solid var(--line); overflow-x: auto; }
+  .wl-body table { border-collapse: collapse; font-size: 14px; } .wl-body td, .wl-body th { border: 1px solid var(--line); padding: 3px 7px; text-align: left; vertical-align: top; }
+  .wl-comments { border-top: 1px dashed var(--line2); margin-top: 12px; padding-top: 8px; }
+  .wl-comment { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
+  .wl-comment small { display: block; color: var(--muted); white-space: normal; }
+  .wl-comments textarea { width: 100%; min-height: 70px; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid var(--line2); border-radius: 8px; margin: 6px 0; }
+  .wl-help { margin: 0 0 14px; } .wl-help > summary { cursor: pointer; color: var(--accent-ink); }
+  @media (max-width: 600px) { .adm-actions .btn { padding: 0 8px; } .wl-entry > summary h2 { font-size: 16px; } }
+</style>
+<script src="../config.js"></script>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small>Worklog</small></span></a>
+  <div class="adm-actions">
+    <button class="btn" id="dl" disabled>Download all</button>
+    <a class="btn" href="../guide/">Reading notes</a>
+    <a class="btn" href="../">← Overview</a>
+  </div>
+</header>
+<p id="msg" role="status"></p>
+<main class="adm-main">
+  <p class="adm-intro">How the cards and notebooks were read, one entry per reading: what was looked at, how the sources were compared, and what was found, in plain words. Read-only; anyone with the key can add a comment under an entry. Only people with the key see this page. Questions for Jon Frey stay on <a href="../decide/">To decide</a>.</p>
+  <details class="wl-help"><summary>What the labels and “Written” mean</summary><article class="prose" id="help"></article></details>
+  <div class="wl-tools">
+    <input type="search" id="q" placeholder="Search the worklog" aria-label="Search the worklog">
+    <select id="fKind" aria-label="Kind"></select>
+    <select id="fYear" aria-label="Year"></select>
+    <select id="fSeries" aria-label="Series or notebook"></select>
+    <select id="fWritten" aria-label="Written"></select>
+  </div>
+  <div class="wl-counts" id="counts"></div>
+  <p class="wl-meta" id="shown"></p>
+  <div id="list"></div>
+</main>
+<script type="module" src="worklog.js"></script>
+</body>
+</html>

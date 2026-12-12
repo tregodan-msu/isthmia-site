@@ -1,0 +1,51 @@
+{
+ "gregory": {
+  "records": 5184,
+  "with_area": 1449,
+  "with_trench": 323,
+  "with_person": 24,
+  "with_date": 27
+ },
+ "clement": {
+  "records": 631,
+  "with_area": 630,
+  "with_trench": 581,
+  "with_person": 591,
+  "with_date": 559
+ },
+ "inventory": {
+  "records": 6536,
+  "with_area": 1705,
+  "with_trench": 765,
+  "with_person": 56,
+  "with_date": 1548
+ },
+ "colorslides": {
+  "records": 2832,
+  "with_area": 1426,
+  "with_trench": 73,
+  "with_person": 59,
+  "with_date": 1442
+ },
+ "notebooks": {
+  "records": 10296,
+  "with_area": 9145,
+  "with_trench": 835,
+  "with_person": 0,
+  "with_date": 0
+ },
+ "photos": {
+  "records": 2534,
+  "with_area": 0,
+  "with_trench": 0,
+  "with_person": 0,
+  "with_date": 0
+ },
+ "drawings": {
+  "records": 1227,
+  "with_area": 9,
+  "with_trench": 22,
+  "with_person": 0,
+  "with_date": 0
+ }
+}

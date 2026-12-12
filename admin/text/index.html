@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page text — Isthmia Archives</title>
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../admin.css">
+<link rel="stylesheet" href="text.css">
+<script src="../config.js"></script>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small id="what">Page text</small></span></a>
+  <div class="adm-actions">
+    <button class="btn" id="tolist" hidden>☰ Checklist</button>
+    <button class="btn primary" id="save" disabled>Save</button>
+    <button class="btn" id="publish" title="Put the saved text on the public site (about 2 minutes)">Publish</button>
+    <a class="btn" href="../decide/">To decide</a>
+    <a class="btn" href="../guide/">Reading notes</a>
+    <a class="btn" href="../">← Overview</a>
+  </div>
+</header>
+<p id="msg" role="status"></p>
+<main class="adm-main" id="list" hidden>
+  <p class="adm-intro" id="intro">Pages to check come first: they have a word marked [?], something illegible, or an open question. The other pages can be checked too, now or later.</p>
+  <div class="cl-bar"><label>Your name <input id="name" placeholder="who is checking" autocomplete="name"></label>
+    <button class="btn" id="load">Load a student’s file…</button><input type="file" id="file" accept=".json" hidden></div>
+  <div class="adm-scroll"><table class="cl"><thead><tr><th id="col1">Notebook<th>Scans read<th>Checked<th>To look at<th>Open questions<th>Last checked<th></tr></thead><tbody id="log"></tbody></table></div>
+  <details class="cl-un"><summary id="unsum"></summary><p id="unread"></p></details>
+  <section id="todo" hidden></section>
+</main>
+<main class="tx" id="edit" hidden>
+  <div class="tx-bar">
+    <label><span id="l1">Notebook</span> <select id="nb"></select></label>
+    <label><span id="l2">Page</span> <select id="pg"></select></label>
+    <span class="tx-step"><button class="btn" id="prev" aria-label="Previous pages">←</button><button class="btn" id="next" aria-label="Next pages">→</button></span>
+    <button class="btn" id="nexttodo">Next to check →</button>
+  </div>
+  <div class="tx-two">
+    <div class="tx-img" id="box"><img id="img" alt="" draggable="false"><span class="tx-tip">Scroll to zoom, drag to move</span></div>
+    <div class="tx-edit">
+      <div id="qs"></div>
+      <div id="un" hidden></div>
+      <textarea id="t" spellcheck="false" aria-label="Text of these pages"></textarea>
+      <details id="diff" open hidden><summary>Changed, not saved yet</summary><div></div></details>
+      <label class="tx-ok"><input type="checkbox" id="ok"> <span>I have checked this against the scan</span></label>
+      <details><summary>How to write it down</summary><p>Write exactly what is on the page, line by line, with its spelling.</p><dl>
+        <dt>-- p. 6</dt><dd>a new page starts</dd><dt>~~word~~</dt><dd>crossed out</dd><dt>^word^</dt><dd>added above or beside the line</dd>
+        <dt>{red: IC 891}</dt><dd>written in red</dd><dt>{pencil: …}</dt><dd>faint pencil</dd><dt>[sketch: …]</dt><dd>what is drawn, with its labels</dd>
+        <dt>word[?]</dt><dd>not sure of this word</dd><dt>[illegible]</dt><dd>can’t be read</dd><dt>[note: …]</dt><dd>your own remark</dd></dl></details>
+    </div>
+  </div>
+</main>
+<script type="module" src="text.js"></script>
+</body>
+</html>
