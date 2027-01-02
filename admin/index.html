@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Overview — Isthmia Archives</title>
+<link rel="stylesheet" href="../css/app.css?v=af945bc93b">
+<link rel="stylesheet" href="admin.css?v=af945bc93b">
+<script src="config.js?v=af945bc93b"></script>
+<style>
+  /* admin.js puts the site's own accent on this page; its link colour is for a light page, so in the dark a lighter one is made from the accent */
+  @media screen and (prefers-color-scheme: dark) { :root { --accent-ink: color-mix(in srgb, var(--accent) 45%, white) !important; --accent-soft: color-mix(in srgb, var(--accent) 35%, var(--panel)) !important; } }
+</style>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small>Overview · every archive site</small></span></a>
+  <div class="adm-actions">
+    <span class="muted small" id="dirty"></span>
+    <a class="btn" href="decide/">To decide</a>
+    <a class="btn" href="worklog/">Worklog</a>
+    <button class="btn" id="checkBtn" title="Look in the image buckets for new, replaced and broken uploads (about a minute)">Check uploads</button>
+    <a class="btn" href="new/">+ New collection</a>
+    <button class="btn" id="dlBtn">Download features.json</button>
+    <button class="btn primary" id="saveBtn">Save and publish</button>
+  </div>
+</header>
+<main class="adm-main">
+  <p class="adm-intro">Every archive at a glance: what each site shows and which features it has. Switch a feature for one site in its column; new archives start from <b>Defaults</b>, and a site only differs where you change it (marked <span class="ovdot"></span>). Names, records, pins and viewer details are edited in each site’s own editor. This page loads settings only, not records or images.</p>
+  <section class="adm-uploads" id="uploads" hidden></section>
+  <section class="colls" id="collections" hidden></section>
+  <div class="adm-scroll"><table class="adm-grid" id="grid"></table></div>
+  <section class="adm-assets" id="assets"></section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden><div class="modal-card"></div></div>
+<script type="module">
+  import { unlock } from "../js/gate.js?v=af945bc93b";
+  unlock("Isthmia archives overview").then(() => { import("./admin.js?v=af945bc93b"); import("./uploads.js?v=af945bc93b"); });
+</script>
+</body>
+</html>

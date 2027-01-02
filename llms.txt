@@ -1,0 +1,40 @@
+# Isthmia Archives
+
+> The records of the excavations at Isthmia, Greece, in one place: inventory cards, field notebooks, photographs, color slides and drawings, with the Isthmia photographs of the Gregory Archive and the coins of the Clement catalog.
+
+Made on 2 January 2027 (UTC). Records and transcriptions are added often: if this copy is old, the numbers below are too low, and what is not found may have been added since.
+
+The archive itself is a JavaScript page. Everything in it is also in these plain files.
+
+## Records with their transcriptions (CSV)
+
+- [Isthmia Inventory Cards](https://tregodan-msu.github.io/isthmia-site/data/csv/isthmia-inventory-cards.csv): 6,536 cards, 6,396 transcribed so far; columns "Transcription" and "Transcription status"; "Text page" is the same text as a plain page
+- [Isthmia Notebooks](https://tregodan-msu.github.io/isthmia-site/data/csv/isthmia-notebooks.csv): 10,394 pages, 10,130 transcribed so far; columns "Transcription" and "Transcription status"; "Text page" is the same text as a plain page
+
+## Transcriptions as pages
+
+- [Index](https://tregodan-msu.github.io/isthmia-site/transcriptions/): one page per notebook, and per series and year of cards; each text with its main catalog fields
+- [Sitemap](https://tregodan-msu.github.io/isthmia-site/sitemap.xml), with the day each page last changed
+
+## Drawings and photographs in the notebooks
+
+- [As a table](https://tregodan-msu.github.io/isthmia-site/data/csv/drawings-and-photos.csv): one row per drawing or photograph described in the transcriptions, with its trench, date and film as far as known
+
+## How the records were read
+
+- [Worklog](https://tregodan-msu.github.io/isthmia-site/worklog/): for each notebook and each series of cards, the sources compared, where they disagree and what that suggests
+- [Findings as a table](https://tregodan-msu.github.io/isthmia-site/data/csv/worklog-findings.csv): one row per finding, with its label and the records it names
+
+## What every field means
+
+- [Data dictionary](https://tregodan-msu.github.io/isthmia-site/data-dictionary/), and [as a table](https://tregodan-msu.github.io/isthmia-site/data/csv/fields.csv)
+
+## All records
+
+- [archive.json](https://tregodan-msu.github.io/isthmia-site/data/archive.json): every record of every collection, without the transcriptions. "rows" follow "columns"; a column in "dicts" holds positions in that list
+
+## Reading the transcriptions
+
+- "Read by computer, not checked" means no person has compared the text with the scan. Say so when quoting.
+- Marks in the text: ~~crossed out~~, ^added above or beside the line^, {red: written in red}, {pencil: written in pencil}, [?] the word before it is uncertain, [illegible], [sketch: what is drawn], [note: ours, not on the original].
+- Cite a record by its permanent link: https://tregodan-msu.github.io/isthmia-site/#<collection>/<ID>. That page needs JavaScript; to read the text without it, use the record's "Text page"

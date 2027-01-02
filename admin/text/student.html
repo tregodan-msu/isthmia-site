@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>__CODE__: check the text</title><style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#f6f3ee;color:#1f1b16}header{position:sticky;top:0;background:#fffdf9;border-bottom:1px solid #e4ddd2;padding:10px 20px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:19px;margin:0}main{padding:0 20px 60px;max-width:1800px;margin:auto}section{background:#fffdf9;border:1px solid #e4ddd2;border-radius:10px;padding:14px;margin:18px 0}section.done{border-color:#7fb48f}h2{font-size:17px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.two img{width:100%;display:block;min-height:200px;background:#e4ddd2}.two>a{position:sticky;top:70px;align-self:start}textarea{width:100%;font:15px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid #d4cabb;border-radius:6px;background:#fff}
+textarea.changed{background:#fffbea;border-color:#b98a00}label{display:block;margin-bottom:10px}header label{margin:0}.q{background:#fdf6e3;border:1px solid #e2cf9c;border-radius:8px;padding:8px 12px;margin:0 0 10px}button{font:inherit;padding:7px 14px;border-radius:7px;border:0;background:#9a4f24;color:#fff;cursor:pointer}input,select{font:inherit;padding:6px}
+code{background:#efe9df;padding:1px 4px}@media(max-width:900px){.two{grid-template-columns:1fr}.two>a{position:static}textarea{font-size:16px}header{position:static}}</style></head><body>
+<header><h1 id="h"></h1><label>Your name <input id="n"></label><label>Show <select id="f"><option value="look">scans to look at first</option><option value="all">all scans</option></select></label><button id="d">Download my corrections</button><span id="s" role="status"></span></header>
+<main><section><b>How to check.</b> Compare each scan with its text and correct the text in place, exactly as it is on the page, with its spelling and its line breaks. Click a scan to see it full size. If you are not sure, leave the text and write a comment.
+Your work is kept in this browser on this computer. When you finish, or to send what you have so far, choose <b>Download my corrections</b> and send that file back.
+<p>Marks: <code>~~crossed out~~</code> &nbsp; <code>^added above or beside the line^</code> &nbsp; <code>{red: …}</code> &nbsp; <code>{pencil: …}</code> &nbsp; <code>[sketch: …]</code> &nbsp; <code>[?]</code> the word before is uncertain (take it out when you are sure) &nbsp; <code>[illegible]</code> &nbsp; <code>[note: …]</code> a remark that is not on the page</p></section><div id="b"></div></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+// Made by the admin page Page text. Works without a key; the corrections file is loaded there.
+const D = JSON.parse(document.getElementById("data").textContent), K = "check-" + D.notebook, $ = (i) => document.getElementById(i);
+let v = {}; try { v = JSON.parse(localStorage.getItem(K)) || {}; } catch {}
+v.s = v.s || {}; $("n").value = v.name || ""; $("h").textContent = D.notebook + ": check the text";
+const el = (t, p, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+// work kept from an older file is used only if the text it started from is still the same
+const mine = (s) => (v.s[s.id] && v.s[s.id].before === s.t ? v.s[s.id] : {});
+const count = () => { const a = D.scans.map(mine), c = D.scans.filter((s) => mine(s).t != null && mine(s).t !== s.t).length; $("s").textContent = `${a.filter((x) => x.done).length} done, ${c} corrected`; };
+function set(s, c) { v.s[s.id] = { ...mine(s), before: s.t, ...c }; try { localStorage.setItem(K, JSON.stringify(v)); } catch { $("s").textContent = "This browser can’t keep your work: download it before you close the page."; return; } count(); }
+function draw() {
+  $("b").replaceChildren(...D.scans.filter((s) => $("f").value === "all" || s.look).map((s) => {
+    const m = mine(s), f = encodeURIComponent(s.id), pg = s.id.split("_Page_")[1] || s.id;
+    const im = el("img", { loading: "lazy", alt: "Scan of " + pg }); im.onerror = () => { im.onerror = null; im.src = D.img + f + ".jpg"; }; im.src = D.img + "optimized/1600/webp/" + f + ".webp";
+    const t = el("textarea", { value: m.t ?? s.t, spellcheck: false, rows: Math.min(48, s.t.split("\n").reduce((a, l) => a + Math.ceil((l.length + 1) / 60), 2)) }), c = el("textarea", { value: m.c || "", rows: 2 }), k = el("input", { type: "checkbox", checked: !!m.done });
+    const box = el("section", { className: m.done ? "done" : "" }), col = () => t.classList.toggle("changed", t.value !== s.t); col();
+    t.oninput = () => { set(s, { t: t.value }); col(); }; c.oninput = () => set(s, { c: c.value }); k.onchange = () => { set(s, { done: k.checked }); box.className = k.checked ? "done" : ""; };
+    box.append(el("h2", {}, (D.cards ? "Card " : "Pages ") + pg + (s.by ? " (already checked: " + s.by + ")" : "")), el("div", { className: "two" }, el("a", { href: D.img + f + ".jpg", target: "_blank", rel: "noopener", title: "Open the full-size scan" }, im),
+      el("div", {}, ...s.q.map((q) => el("p", { className: "q" }, el("b", {}, "Question: "), q)), el("label", {}, "Text", t), el("label", {}, "Comments", c), el("label", {}, k, " I am done with this scan"))));
+    return box;
+  }));
+  count();
+}
+$("f").onchange = draw; $("n").oninput = () => { v.name = $("n").value; try { localStorage.setItem(K, JSON.stringify(v)); } catch {} };
+$("d").onclick = () => {
+  if (!$("n").value.trim()) { $("n").focus(); $("s").textContent = "Fill in your name first."; return; }
+  const r = { notebook: D.notebook, checkedBy: $("n").value.trim(), date: new Date().toLocaleDateString("en-CA"), scans: D.scans.filter((s) => v.s[s.id] && v.s[s.id].before === s.t).map((s) => { const m = mine(s), t = m.t ?? s.t; return { id: s.id, changed: t !== s.t, before: s.t, after: t, comment: m.c || "", done: !!m.done }; }) };
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: "application/json" })), download: `${D.notebook}-corrections-${r.checkedBy.replace(/[^\p{L}\p{N}]+/gu, "-")}.json` }); a.click();
+};
+draw();
+</script></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Worklog — Isthmia Archives</title>
+<link rel="stylesheet" href="../../css/app.css?v=af945bc93b">
+<link rel="stylesheet" href="../admin.css?v=af945bc93b">
+<style>
+  #msg:not(:empty) { padding: 8px 20px; margin: 0; } #msg.bad { color: var(--bad); font-weight: 600; }
+  .wl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .wl-tools input[type=search] { flex: 1 1 100%; box-sizing: border-box; height: 34px; border: 1px solid var(--line2); border-radius: 17px; padding: 0 14px; font: inherit; background: var(--field); }
+  .wl-tools select { height: 34px; border: 1px solid var(--line2); border-radius: 8px; background: var(--field); font: inherit; padding: 0 6px; flex: 1 1 130px; min-width: 0; }
+  .wl-entry { margin: 0 0 10px; }
+  .wl-entry > summary { cursor: pointer; list-style: none; padding-right: 40px; } .wl-entry > summary::-webkit-details-marker { display: none; }
+  .wl-entry > summary::after { content: ""; position: absolute; right: 18px; top: 22px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+  .wl-entry[open] > summary { border-radius: 12px 12px 0 0; } .wl-entry[open] > summary::after { transform: rotate(-135deg); }
+  .wl-meta { color: var(--muted); font-size: 13px; }
+  .wl-label { font-size: 12px; color: var(--muted); border: 1px solid var(--line2); border-radius: 10px; padding: 0 7px; white-space: nowrap; }
+  /* the submenu stays in view under the header (worklog.js sets how far down); on a phone only the submenu stays */
+  body.adm { height: auto; min-height: 100%; }  /* as tall as the page, or the header and submenu leave after the first screen */
+  .page-bar { position: sticky; top: 60px; z-index: 19; }
+  @media (max-width: 760px) { .adm .top { position: static; } }
+  @media (max-height: 480px) { .page-bar { position: static; } }
+  .wl-year > h2 { font-size: 22px; margin: 26px 0 4px; border-bottom: 1px solid var(--line2); } .wl-year > h3 { font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
+  .wl-body { padding: 0 16px 14px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; background: var(--panel); overflow-x: auto; }
+  .wl-body table { border-collapse: collapse; font-size: 14px; } .wl-body td, .wl-body th { border: 1px solid var(--line); padding: 3px 7px; text-align: left; vertical-align: top; }
+  .wl-comments { border-top: 1px dashed var(--line2); margin-top: 12px; padding-top: 8px; }
+  .wl-comment { background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
+  .wl-comment small { display: block; color: var(--muted); white-space: normal; }
+  .wl-comments textarea { width: 100%; min-height: 70px; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid var(--line2); border-radius: 8px; margin: 6px 0; }
+  .wl-help { margin: 0 0 14px; } .wl-help > summary { cursor: pointer; color: var(--accent-ink); }
+  @media (max-width: 600px) { .wl-tools select { flex-basis: 30%; } .adm-actions .btn { padding: 0 8px; } }
+</style>
+<script src="../config.js?v=af945bc93b"></script>
+</head>
+<body class="adm locked">
+<header class="top">
+  <a class="brand" href="../"><span class="brand-mark">Ι</span><span><b>Isthmia Archives</b><small>Worklog</small></span></a>
+  <div class="adm-actions">
+    <button class="btn" id="dl" disabled>Download all</button>
+    <a class="btn" href="../guide/">Reading notes</a>
+    <a class="btn" href="../">← Overview</a>
+  </div>
+</header>
+<div class="subbar page-bar">
+  <div class="seg" id="order" role="group" aria-label="Order"><button type="button" data-o="year">By year</button><button type="button" data-o="recent">Recent</button></div>
+  <nav class="typebar page-sections" id="years" aria-label="Years"></nav>
+</div>
+<p id="msg" role="status"></p>
+<main class="adm-main">
+  <p class="adm-intro">How the cards and notebooks were read, one entry per notebook and per year of a card series: what was looked at, how the sources were compared, and what was found, in plain words. The cards and pages named are links to their scans. All findings of one kind: <a href="../../worklog/#kinds">Findings by kind</a>. Read-only; anyone with the key can add a comment under an entry. Only people with the key see this page. Questions for Jon Frey stay on <a href="../decide/">To decide</a>.</p>
+  <details class="wl-help"><summary>What the labels and “Written” mean</summary><article class="prose" id="help"></article></details>
+  <div class="wl-tools">
+    <input type="search" id="q" placeholder="Search the worklog" aria-label="Search the worklog">
+    <select id="fKind" aria-label="Kind"></select>
+    <select id="fYear" aria-label="Year"></select>
+    <select id="fSeries" aria-label="Series or notebook"></select>
+    <select id="fWritten" aria-label="Written"></select>
+  </div>
+  <p class="wl-meta" id="shown"></p>
+  <div id="list"></div>
+</main>
+<script src="../../js/more.js?v=af945bc93b"></script>
+<script type="module" src="worklog.js?v=af945bc93b"></script>
+</body>
+</html>
